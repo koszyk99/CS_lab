@@ -25,3 +25,26 @@ else
 }
 
 Console.WriteLine($"Your rate: {rate}");
+
+// switch method
+/* switch (points)
+{
+    case >= 90:
+        rate = "A";
+        break;
+    case >= 75:
+        rate = "B";
+        break;
+    case >= 60:
+        rate = "C";
+        break;
+    case >= 50:
+        rate = "D";
+        break;
+    default:
+        rate = "F";
+        break;
+}
+
+Console.WriteLine($"Your rate: {rate}");
+*/
