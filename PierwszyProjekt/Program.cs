@@ -8,16 +8,19 @@ namespace PierwszyProjekt
     {
         static void Main(string[] args)
         {
-            int liczba = 1;
-            
-            switch (liczba)
+            int licznik = 0;
+
+            while (licznik > 0)
             {
-                case 1: Console.WriteLine("Styczeń"); break;
-                case 2: Console.WriteLine("Luty"); break;
-                case 3: Console.WriteLine("Marzec"); break;
-                case 4: Console.WriteLine("Kwiecień"); break;
-                default: Console.WriteLine("Inny miesiąc"); break;
+                Console.WriteLine("Wartosc: " + licznik);
+                licznik++;
             }
+
+            do
+            {
+                Console.WriteLine("Wartosc: " + licznik);
+            }
+            while (licznik > 0);
         }
     }
 }
