@@ -14,27 +14,27 @@ class Program
         double stawkaVAT = 0.23;
 
         // 1) Suma netto (arytmetyka)
-        double netto = 0.0;
+        double netto = cenaJednostkowa * ilosc;
 
         // 2) Rabat: 10% jeśli (netto > 300) LUB posiadamy kartę
-        double rabatProcent = 0.0; 
-        double rabatKwota = 0.0;
+        double rabatProcent = (netto > 300 || kartaLojalnosciowa) ? 0.10 : 0.0; 
+        double rabatKwota = netto * rabatProcent;
 
         // 3) Kwota po rabacie
-        double poRabacie = 0.0;
+        double poRabacie = netto - rabatKwota;
 
         // 4) Dostawa: darmowa gdy (poRabacie >= prog) LUB karta
-        double kosztDostawy = 0.0;
+        double kosztDostawy = (poRabacie >= progDarmowejDostawy || kartaLojalnosciowa) ? 0.0 : kosztDostawyBazowy;
 
         // 5) VAT i brutto
-        double vat = 0.0;
-        double brutto = 0.0;
+        double vat = poRabacie * stawkaVAT;
+        double brutto = vat + poRabacie + kosztDostawy;
 
         // 6) Status dostawy (operator ?:)
-        string statusDostawy = "";
+        string statusDostawy = (kosztDostawy == 0.0) ? "Darmowa dostawa" : "Płatna dostawa";
 
         // 7) Drobne zamówienie (wyrażenie logiczne)
-        bool drobneZamowienie = false;
+        bool drobneZamowienie = (ilosc < 5 && poRabacie < 100);
 
         // Prezentacja wyników
         Console.WriteLine($"Ilość: {ilosc}, Cena/szt.: {cenaJednostkowa:F2} zł");
@@ -44,5 +44,6 @@ class Program
         Console.WriteLine($"Dostawa: {kosztDostawy:F2} zł  → {statusDostawy}");
         Console.WriteLine($"VAT (23%): {vat:F2} zł");
         Console.WriteLine($"Do zapłaty (brutto): {brutto:F2} zł");
-        Console.WriteLine($"Drobne zamówienie? {drobneZamowienie}");
+        Console.WriteLine($"Drobne zamówienie? -> {drobneZamowienie}");
     }
+}
