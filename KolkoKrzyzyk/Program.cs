@@ -22,9 +22,9 @@ namespace KolkoKrzyzyk
             do
             {
                 Console.Clear();
-                for (int y=0;y<3;y++)
+                for (int y = 0;y < 3;y++)
                 {
-                    for (int x=0;x<3;x++)
+                    for (int x = 0;x < 3;x++)
                     {
                         switch (plansza[y,x])
                         {
@@ -36,11 +36,11 @@ namespace KolkoKrzyzyk
                                 Console.Write(" "); break;
                         }
 
-                        if (x<2)
+                        if (x < 2)
                             Console.Write("|");
                     }
                     
-                    if (y<2)
+                    if (y < 2)
                         Console.WriteLine("\n-+-+-");
                 }
                 Console.WriteLine();
