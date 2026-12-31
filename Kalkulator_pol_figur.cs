@@ -17,17 +17,24 @@ class Program
         {
             WyswietlMenu();
             Console.Write("Wybierz opcje: ");
-            string wybor = Console.ReadLine();
+            string wybor = Console.ReadLine()?.Trim() ?? string.Empty;
             Console.WriteLine();
 
             switch (wybor)
             {
-                case "1": UzyjKola(); break;
-                case "2": UzyjProstokata(); break;
-                case "3": UzyjTrojkata(); break;
-                case "0": return;
+                case "1": 
+                    ObsluzKola(); 
+                    break;
+                case "2": 
+                    ObsluzProstokat(); 
+                    break;
+                case "3": 
+                    ObsluzTrojkata(); 
+                    break;
+                case "0": 
+                    return;
                 default:
-                    Console.WriteLine("\nNieprawidłowa opcja. Spróbuj ponownie. \n");
+                    Console.WriteLine("Nieprawidłowa opcja. Spróbuj ponownie.");
                     break;
             }
         }       
@@ -41,7 +48,7 @@ class Program
         Console.WriteLine("1. Pole koła");
         Console.WriteLine("2. Pole prostokąta");
         Console.WriteLine("3. Pole trójkąta");
-        Console.WriteLine("0. Wyjśce");
+        Console.WriteLine("0. Wyjście");
     }
 
     // TODO: Napisz metodę wczytującą liczbę typu double z walidacją,
@@ -52,14 +59,30 @@ class Program
     //       - Jeśli błąd, poproś ponownie; jeśli OK, zwróć wartość.
     static double CzytajDouble(string prompt)
     {
-        double liczba;
         while (true)
         {
             Console.Write(prompt);
-            string input = Console.ReadLine();
-            if (double.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out liczba))
+            string input = Console.ReadLine()?.Trim() ?? string.Empty;
+            if (double.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out double liczba)
+                && !double.IsNaN(liczba)
+                && !double.IsInfinity(liczba))
+            {
                 return liczba;
+            }
+
             Console.WriteLine("Błąd: Wprowadź poprawną liczbę.");
+        }
+    }
+
+    static double CzytajDodatniDouble(string prompt)
+    {
+        while(true)
+        {
+            double wartosc = CzytajDouble(prompt);
+            if (wartosc > 0)
+                return wartosc;
+
+            Console.WriteLine("Błąd: Wartość musi być większa od zera.");
         }
     }
 
@@ -77,23 +100,23 @@ class Program
     //       - ObsluzKolo(): pyta o promień (CzytajDouble), liczy pole (PoleKola), wyświetla wynik.
     //       - ObsluzProstokat(): pyta o a i b, liczy, wyświetla wynik.
     //       - ObsluzTrojkat(): pyta o a i h, liczy, wyświetla wynik.
-    static void UzyjKola()
+    static void ObsluzKola()
     {
-        double r = CzytajDouble("Podaj promień r: ");
-        Console.WriteLine($"Pole koła = {PoleKola(r):F2\n}");
+        double r = CzytajDodatniDouble("Podaj promień r: ");
+        Console.WriteLine($"Pole koła = {PoleKola(r):F2}\n");
     }
 
-    static void UzyjProstokat()
+    static void ObsluzProstokat()
     {
-        double a = CzytajDouble("Podaj bok a: ");
-        double b = CzytajDouble("Podaj bok b: ");
-        Console.WriteLine($"Pole prostokąta = {PoleProstokata(a, b):F2\n}");
+        double a = CzytajDodatniDouble("Podaj bok a: ");
+        double b = CzytajDodatniDouble("Podaj bok b: ");
+        Console.WriteLine($"Pole prostokąta = {PoleProstokata(a, b):F2}\n");
     }
 
-    static void UzyjTrojkata()
+    static void ObsluzTrojkata()
     {
-        double a = CzytajDouble("Podaj bok a: ");
-        double h = CzytajDouble("Podaj bok h: ");
-        Console.WriteLine($"Pole trójkąta = {PoleTrojkata(a, h):F2\n}");
+        double a = CzytajDodatniDouble("Podaj podstawę a: ");
+        double h = CzytajDodatniDouble("Podaj wysokość h: ");
+        Console.WriteLine($"Pole trójkąta = {PoleTrojkata(a, h):F2}\n");
     }
 }
